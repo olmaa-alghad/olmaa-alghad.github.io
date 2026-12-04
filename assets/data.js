@@ -187,7 +187,7 @@ const SITE = {
         { title: "شهادات الشكر والتكريم",
           desc: "شهادات شكر وتقدير من التوجيه الطلابي لأمهات الطالبات وأسرهن، تقديرًا لحضورهن ومشاركتهن الفاعلة في الدرس التطبيقي، وتجسيدًا لمعنى الشراكة بين الأسرة والمدرسة.",
           wide: true,
-          images: ["files/achievements/parents-thanks-1.jpg", "files/achievements/parents-thanks-2.jpg", "files/achievements/parents-thanks-3.jpg", "files/achievements/parents-thanks-4.jpg", "files/achievements/parents-thanks-5.jpg"] },
+          images: ["files/achievements/parents-thanks-1.jpg", "files/achievements/parents-thanks-2.jpg", "files/achievements/parents-thanks-3.jpg", "files/achievements/parents-thanks-4.jpg", "files/achievements/parents-thanks-5.jpg", "files/achievements/parents-thanks-6.jpg"] },
         { title: "أولمبياد موهبة الوطني – إبداع ٢٠٢٧م",
           desc: "أولمبياد موهبة الوطني – المسار البحثي (إبداع ٢٠٢٧م): تُوّجت المرحلة المتوسطة بقلادة إبداع، ونالت المرحلة الثانوية الوسام الذهبي.",
           videos: [{ src: "files/achievements/mawhiba-olympiad-2027.mp4", poster: "files/achievements/mawhiba-olympiad-2027.jpg" }] },
