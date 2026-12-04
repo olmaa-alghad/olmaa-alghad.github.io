@@ -52,7 +52,9 @@ const SITE = {
           images: ["files/activities/anti-shabu-campaign.jpg"] },
         { title: "الأنشطة الطلابية" },
         { title: "المسابقات" },
-        { title: "الإذاعة المدرسية" },
+        { title: "الإذاعة المدرسية",
+          desc: "تنفيذ النشيد الوطني بشكل يومي عبر الإذاعة المدرسية.",
+          videos: [{ src: "files/activities/national-anthem.mp4", poster: "files/activities/national-anthem.jpg" }] },
         { title: "معرض صور الفعاليات" }
       ] },
     { id: "programs", title: "البرامج والمشاريع", icon: "rocket",
@@ -149,7 +151,9 @@ const SITE = {
       intro: "متوسطة وثانوية علماء الغد.",
       items: [
         { title: "الرؤية والرسالة", desc: "الرؤية: بناء جيل مبتكر، منافس عالميًا.", body: "vm" },
-        { title: "الأهداف والقيم" },
+        { title: "الأهداف والقيم",
+          desc: "#تعليمنا_قيم — تجسيد القيم المجتمعية وغرسها لدى الطالبات، بلوحات ثابتة وتسمية الفصول بهذه القيم: تعليمنا انتماء وطني، أمانة، تعاون، تسامح، عزيمة، التزام.",
+          videos: [{ src: "files/about/values.mp4", poster: "files/about/values.jpg" }] },
         { title: "المرافق المدرسية" }
       ] },
     { id: "contact", title: "تواصلوا معنا", icon: "phone",
