@@ -58,6 +58,9 @@ const SITE = {
     { id: "programs", title: "البرامج والمشاريع", icon: "rocket",
       intro: "مبادرات المدرسة وبرامجها ومشاريع الطالبات.",
       items: [
+        { title: "مبادرة «رَواء»",
+          desc: "«حبك يبدأ العطاء ولا ينتهي الأثر» — مبادرة لتوزيع المياه مجانًا على منسوبات المدرسة والطالبات، بالعافية مقدمًا.",
+          videos: [{ src: "files/programs/rawaa-initiative.mp4", poster: "files/programs/rawaa-initiative.jpg" }] },
         { title: "المبادرات" },
         { title: "موهبة ونسمو" },
         { title: "المشاريع" }
