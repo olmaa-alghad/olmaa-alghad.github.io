@@ -12,6 +12,8 @@
     rocket: '<path d="M14 4c3 0 6 3 6 6-1.5 3.5-5 6.5-8 8l-4-4c1.5-3 4.5-6.5 6-10z"/><circle cx="14.5" cy="9.5" r="1.6"/><path d="M8 14l-3.5.5L4 18l3.5-.5M10 16l-.5 3.5L6 20"/>',
     hands: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M9 11.5h6M12 8.5v6"/>',
     library: '<path d="M4 19.5V5a1.5 1.5 0 0 1 1.5-1.5H11v16H5.5A1.5 1.5 0 0 0 4 21"/><path d="M20 19.5V5a1.5 1.5 0 0 0-1.5-1.5H13v16h5.5A1.5 1.5 0 0 1 20 21"/>',
+    install: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"/>',
+    share: '<path d="M12 3.5v11M8 7l4-4 4 4"/><path d="M6.5 11H5.5v9.5h13V11h-1"/>',
     exam: '<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 3.5V5h6V3.5"/><path d="m9 12 2 2 4-4M9 17h6"/>',
     trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20.5h7M10 17h4l.5 3.5h-5z"/>',
     voice: '<path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-8l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 5z"/><path d="M8 10h8M8 13h5"/>',
@@ -75,6 +77,7 @@
         <div class="date"><span>${esc(greg)}</span><b>${esc(hijri)}</b></div>
       </section>
       <nav class="quick" aria-label="اختصارات">${quick}</nav>
+      ${standalone ? "" : `<a class="install-banner" href="#install"><span class="r-ic">${ic("install")}</span><span class="r-txt"><b>ثبّتي التطبيق على جوالك</b><span>افتحيه بضغطة من الشاشة الرئيسية</span></span><span class="chev">${ic("chev")}</span></a>`}
       <div class="h"><h2>كلمة قائدة المدرسة</h2></div>
       <div class="note"><b>أ. ${esc(SITE.principal)}</b><p>${SITE.principalWord ? esc(SITE.principalWord) : "تُضاف الكلمة قريبًا."}</p></div>
       <div class="h"><h2>آخر الأخبار والإعلانات</h2></div>
@@ -84,9 +87,30 @@
       ${credit}`;
   }
 
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const isAndroid = /android/i.test(navigator.userAgent);
+
+  function install() {
+    const step = (n, t, d) => `<div class="step"><span class="num">${n}</span><div><b>${t}</b>${d ? `<p>${d}</p>` : ""}</div></div>`;
+    const ios = `<div class="detail"><h3>${ic("share")} آيفون (Safari)</h3>
+      ${step(1, "افتحي الموقع من Safari", "olmaa-alghad.github.io")}
+      ${step(2, "اضغطي زر المشاركة", "المربع اللي فيه سهم لفوق، تحت الشاشة أو جنب الرابط.")}
+      ${step(3, "اختاري «إضافة إلى الشاشة الرئيسية»", "إذا ما لقيتيه انزلي في القائمة لتحت.")}
+      ${step(4, "اضغطي «إضافة»", "يطلع شعار علماء الغد على شاشة جوالك مثل أي تطبيق.")}</div>`;
+    const android = `<div class="detail"><h3>${ic("install")} أندرويد (Chrome)</h3>
+      ${step(1, "افتحي الموقع من Chrome", "olmaa-alghad.github.io")}
+      ${step(2, "اضغطي النقاط الثلاث ⋮", "فوق في زاوية الشاشة.")}
+      ${step(3, "اختاري «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق»", "")}
+      ${step(4, "اضغطي «تثبيت»", "تلقين الأيقونة على الشاشة الرئيسية.")}</div>`;
+    return `<div class="page-head"><span class="p-ic">${ic("install")}</span><h1>ثبّتي التطبيق</h1>
+      <p>خلّي موقع المدرسة على جوالك كأنه تطبيق، بدون تحميل من المتجر.</p></div>
+      ${standalone ? `<div class="note"><b>التطبيق مثبّت عندك ✓</b><p>أنتِ فاتحته الحين من الشاشة الرئيسية.</p></div>` : ""}
+      <div class="stack">${isAndroid ? android + ios : ios + android}</div>${credit}`;
+  }
+
   function sections() {
     return `<div class="page-head"><h1>الأقسام</h1><p>كل ما يخص المدرسة في مكان واحد.</p></div>
-      <div class="list">${SITE.sections.map((s) => row(`#${s.id}`, s.icon, s.title, s.intro)).join("")}</div>${credit}`;
+      <div class="list">${SITE.sections.map((s) => row(`#${s.id}`, s.icon, s.title, s.intro)).join("")}${row("#install", "install", "ثبّتي التطبيق", "طريقة إضافته على جوالك")}</div>${credit}`;
   }
 
   function section(s) {
@@ -111,6 +135,7 @@
     let html, title = SITE.name, tab = "home", depth = 0;
     if (s && idx !== undefined && s.items[+idx]) { html = item(s, s.items[+idx]); title = s.items[+idx].title; tab = s.id; depth = 2; }
     else if (s) { html = section(s); title = s.title; tab = s.id; depth = 1; }
+    else if (id === "install") { html = install(); title = "ثبّتي التطبيق"; tab = "home"; depth = 1; }
     else if (id === "sections") { html = sections(); title = "الأقسام"; tab = "sections"; depth = 1; }
     else { html = home(); }
     app.classList.remove("anim"); void app.offsetWidth; app.classList.add("anim");

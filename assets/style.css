@@ -125,3 +125,16 @@ main.anim{animation:fade .25s ease}
   .grid{grid-template-columns:repeat(3,1fr)}
   .hero h1{font-size:1.65rem}
 }
+
+/* التثبيت */
+.install-banner{display:flex;align-items:center;gap:12px;margin-top:18px;padding:14px 16px;border-radius:var(--radius);
+  background:linear-gradient(90deg,#FBF6EA,#fff);border:1px solid var(--gold-soft);box-shadow:var(--shadow)}
+.install-banner .r-ic{background:var(--plum-800);color:var(--gold-soft)}
+.stack{display:grid;gap:12px}
+.detail h3{display:flex;align-items:center;gap:8px;margin:0 0 14px;color:var(--plum-800);font-size:1.05rem}
+.step{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.step .num{width:28px;height:28px;border-radius:50%;background:var(--plum-800);color:var(--gold-soft);display:grid;place-items:center;
+  font-weight:700;font-size:.85rem;flex:none}
+.step b{color:var(--text);font-weight:600}
+.step p{margin:2px 0 0;color:var(--muted);font-size:.88rem}
