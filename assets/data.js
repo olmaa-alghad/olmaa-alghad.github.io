@@ -214,7 +214,7 @@ const SITE = {
         { title: "كلمة فعالية العمل التطوعي",
           desc: "كلمة الطالبات خلال فعالية العمل التطوعي.",
           videos: [{ src: "files/volunteer/v08.mp4", poster: "files/volunteer/v08.jpg" }, { src: "files/volunteer/v11.mp4", poster: "files/volunteer/v11.jpg" }, { src: "files/volunteer/v13.mp4", poster: "files/volunteer/v13.jpg" }, { src: "files/volunteer/v14.mp4", poster: "files/volunteer/v14.jpg" }] },
-        { title: "زيارة كبار السن في مستشفى الملك خالد",
+        { title: "زيارة كبار السن في مستشفى خالد",
           desc: "تفعيل مبادرة زيارة كبار السن في المستشفى بالشراكة المجتمعية مع هيئة حقوق الإنسان، بمشاركة الطالبات المتطوعات، تحت إشراف أ. رحاب الهمداني وأ. روابي العطوي.",
           videos: [{ src: "files/volunteer/elderly-hospital-visit.mp4", poster: "files/volunteer/elderly-hospital-visit.jpg" }] },
         { title: "ركن «الرياضة أخلاق وسلام» والإسعافات الأولية",
