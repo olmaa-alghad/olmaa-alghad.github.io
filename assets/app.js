@@ -119,9 +119,21 @@
       <div class="list">${SITE.sections.map((s) => row(`#${s.id}`, s.icon, s.title, s.intro)).join("")}${row("#install", "install", "تثبيت التطبيق", "طريقة إضافته إلى جهازك")}</div>${credit}`;
   }
 
+  function listWithGroups(s) {
+    const r = (it, i) => row(`#${s.id}/${i}`, s.icon, it.title, it.desc, hasContent(it) ? "" : "قريبًا");
+    if (!s.items.some((it) => it.group)) return `<div class="list">${s.items.map(r).join("")}</div>`;
+    const groups = [];
+    s.items.forEach((it, i) => {
+      const g = it.group || "";
+      if (!groups.length || groups[groups.length - 1].name !== g) groups.push({ name: g, rows: [] });
+      groups[groups.length - 1].rows.push(r(it, i));
+    });
+    return groups.map((g) => `${g.name ? `<div class="grp">${esc(g.name)}</div>` : ""}<div class="list">${g.rows.join("")}</div>`).join("");
+  }
+
   function section(s) {
     return `<div class="page-head"><span class="p-ic">${ic(s.icon)}</span><h1>${esc(s.title)}</h1><p>${esc(s.intro)}</p></div>
-      <div class="list">${s.items.map((it, i) => row(`#${s.id}/${i}`, s.icon, it.title, it.desc, hasContent(it) ? "" : "قريبًا")).join("")}</div>${s.id === "contact" ? creditFull : credit}`;
+      ${listWithGroups(s)}${s.id === "contact" ? creditFull : credit}`;
   }
 
   function item(s, it) {
