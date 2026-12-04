@@ -44,6 +44,9 @@ const SITE = {
     { id: "activities", title: "الأنشطة والفعاليات", icon: "star",
       intro: "أنشطة الطالبات وفعاليات المدرسة على مدار العام.",
       items: [
+        { title: "معرض قسم العلوم: البيئة المستدامة",
+          desc: "معرض لقسم العلوم بعنوان «البيئة المستدامة»، ضمّ أركانًا عن الطاقة الشمسية، والهيدروجين الأخضر، والكيمياء الخضراء، وإعادة التدوير، وطرق الري لترشيد استهلاك المياه، بمشاركة الطالبات.",
+          videos: [{ src: "files/activities/science-expo-sustainability.mp4", poster: "files/activities/science-expo-sustainability.jpg" }] },
         { title: "حملة توعوية ضد الشبو",
           desc: "حملة توعوية بأضرار المخدرات أُقيمت في مركز مصادر التعلم، بإشراف الأستاذة دلال العنزي.",
           images: ["files/activities/anti-shabu-campaign.jpg"] },
