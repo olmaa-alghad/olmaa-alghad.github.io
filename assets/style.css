@@ -167,3 +167,4 @@ main.anim{animation:fade .25s ease}
 .vids.multi .vid{margin:0;aspect-ratio:9/16;object-fit:cover}
 .gallery + .vids{margin-top:8px}
 .detail > p{white-space:pre-line}
+.note p{white-space:pre-line}
