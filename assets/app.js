@@ -137,7 +137,7 @@
   }
 
   function item(s, it) {
-    const links = (it.links || []).map((l) => `<a class="btn" href="${esc(l.url)}" ${l.url.startsWith("tel:") ? "" : 'target="_blank" rel="noopener"'}>${ic(l.url.startsWith("tel:") ? "phone" : "link")}${esc(l.label)}</a>`).join("");
+    const links = (it.links || []).map((l) => `<a class="btn" href="${esc(l.url)}" ${l.url.startsWith("tel:") || l.url.startsWith("#") ? "" : 'target="_blank" rel="noopener"'}>${ic(l.url.startsWith("tel:") ? "phone" : l.url.startsWith("#") ? "chev" : "link")}${esc(l.label)}</a>`).join("");
     const files = (it.files || []).map((f) => `<a class="btn alt" href="${esc(f.url)}" target="_blank" rel="noopener">${ic("file")}${esc(f.label)}</a>`).join("");
     const imgs = (it.images || []).map((src) => `<img src="${esc(src)}" alt="${esc(it.title)}" loading="lazy">`).join("");
     const vids = (it.videos || []).map((v) => `<video class="vid" src="${esc(v.src)}" ${v.poster ? `poster="${esc(v.poster)}"` : ""} controls playsinline preload="none"></video>`).join("");
