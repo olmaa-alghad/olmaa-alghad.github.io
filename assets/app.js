@@ -30,7 +30,8 @@
   const ic = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${P[k] || P.file}</svg>`;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const hasContent = (it) => (it.links && it.links.length) || (it.files && it.files.length) || (it.images && it.images.length);
-  const credit = `<div class="credit"><img src="assets/logo-mark.png" alt="">${esc(SITE.fullName)}<br>${esc(SITE.credit)}</div>`;
+  const credit = `<div class="credit"><img src="assets/logo-mark.png" alt="">${esc(SITE.fullName)}</div>`;
+  const creditFull = `<div class="credit"><img src="assets/logo-mark.png" alt="">${esc(SITE.fullName)}<br>${esc(SITE.credit)}</div>`;
 
   // الشريط السفلي
   const tabs = [
@@ -115,7 +116,7 @@
 
   function section(s) {
     return `<div class="page-head"><span class="p-ic">${ic(s.icon)}</span><h1>${esc(s.title)}</h1><p>${esc(s.intro)}</p></div>
-      <div class="list">${s.items.map((it, i) => row(`#${s.id}/${i}`, s.icon, it.title, it.desc, hasContent(it) ? "" : "قريبًا")).join("")}</div>${credit}`;
+      <div class="list">${s.items.map((it, i) => row(`#${s.id}/${i}`, s.icon, it.title, it.desc, hasContent(it) ? "" : "قريبًا")).join("")}</div>${s.id === "contact" ? creditFull : credit}`;
   }
 
   function item(s, it) {
