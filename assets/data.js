@@ -70,6 +70,12 @@ const SITE = {
           desc: "أعمال الطالبات في مشروع الفضاء: لوحات رقمية، ومجسمات للمجموعة الشمسية، ومجلة «My First Space Journal»، ولوحة «من المملكة إلى الفضاء» احتفاءً برواد الفضاء السعوديين.",
           images: ["files/space/planets-painting.jpg", "files/space/saudi-rocket.jpg", "files/space/space-journal.jpg", "files/space/kingdom-to-space-model.jpg", "files/space/lego-galaxy.jpg", "files/space/solar-system-board.jpg", "files/space/solar-system-model.jpg", "files/space/3d-planet.jpg"],
           videos: [{ src: "files/space/drawing-timelapse.mp4", poster: "files/space/drawing-timelapse-poster.jpg" }, { src: "files/space/solar-system-model.mp4", poster: "files/space/solar-system-model-poster.jpg" }] },
+        { title: "مشاريع التخرج – الصف الثالث الثانوي",
+          desc: "مناقشة مشاريع التخرج لطالبات الصف الثالث الثانوي (مسار عام)، بإشراف الأستاذة أمل الرشيدي:\n• نظام بناء ذكي ذاتي التكيّف والإصلاح باستخدام المواد النانوية والروبوتات متعددة الوظائف\n• الكاميرا الذكية في الطرق النائية\n• ابتكار سمكة إلكترونية ذكية لتحديد تجمعات الأسماك وتحسين كفاءة الصيد وتقليل أثره البيئي\n• تصميم مرآة تفاعلية لتحليل الجسم وتطوير المستخدم في مجالات التقنية والموضة\n• دور التقنية الحديثة في تتبع الحجاج وتنظيم توزيعهم وتحسين سلامتهم الصحية في موسم الحج",
+          videos: [{ src: "files/programs/grad-smart-building.mp4", poster: "files/programs/grad-smart-building.jpg" }, { src: "files/programs/grad-smart-camera.mp4", poster: "files/programs/grad-smart-camera.jpg" }, { src: "files/programs/grad-smart-fish.mp4", poster: "files/programs/grad-smart-fish.jpg" }, { src: "files/programs/grad-interactive-mirror.mp4", poster: "files/programs/grad-interactive-mirror.jpg" }, { src: "files/programs/grad-hajj-tech.mp4", poster: "files/programs/grad-hajj-tech.jpg" }] },
+        { title: "مشروع قسم اللغة الإنجليزية: The Culture and Society in Ancient Times",
+          desc: "مشروع لقسم اللغة الإنجليزية عن الثقافة والمجتمع في العصور القديمة، بإشراف معلمات اللغة الإنجليزية.",
+          videos: [{ src: "files/programs/english-ancient-times.mp4", poster: "files/programs/english-ancient-times.jpg" }] },
         { title: "المشاريع" }
       ] },
     { id: "volunteer", title: "التطوع", icon: "hands",
