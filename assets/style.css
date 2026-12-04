@@ -170,3 +170,4 @@ main.anim{animation:fade .25s ease}
 .note p{white-space:pre-line}
 .grp{font-weight:700;color:var(--plum-500);font-size:.85rem;margin:18px 6px 8px}
 .grp:first-child{margin-top:0}
+.news{align-items:flex-start}
