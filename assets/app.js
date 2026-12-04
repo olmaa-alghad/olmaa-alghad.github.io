@@ -29,7 +29,7 @@
   };
   const ic = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${P[k] || P.file}</svg>`;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const hasContent = (it) => it.body || (it.links && it.links.length) || (it.files && it.files.length) || (it.images && it.images.length);
+  const hasContent = (it) => it.body || (it.videos && it.videos.length) || (it.links && it.links.length) || (it.files && it.files.length) || (it.images && it.images.length);
   const credit = `<div class="credit"><img src="assets/logo-mark.png" alt="">${esc(SITE.fullName)}</div>`;
   const creditFull = `<div class="credit"><img src="assets/logo-mark.png" alt="">${esc(SITE.fullName)}<br>${esc(SITE.credit)}</div>`;
 
@@ -65,7 +65,7 @@
     const heroBg = SITE.heroImage
       ? ` style="background:linear-gradient(180deg,rgba(31,20,41,.35),rgba(31,20,41,.92)),url('${esc(SITE.heroImage)}') center/cover"` : "";
     const news = SITE.news.length
-      ? `<div class="list">${SITE.news.map((n) => `<div class="row"><span class="r-ic">${ic("news")}</span><span class="r-txt"><b>${esc(n.title)}</b><span>${esc(n.date)} · ${esc(n.desc)}</span></span></div>`).join("")}</div>`
+      ? `<div class="news">${SITE.news.map((n) => `<article class="news-card">${n.image ? `<img class="zoom" src="${esc(n.image)}" alt="${esc(n.title)}" loading="lazy">` : ""}<div class="nc-body"><small>${esc(n.date)}</small><b>${esc(n.title)}</b><p>${esc(n.desc)}</p></div></article>`).join("")}</div>`
       : `<div class="note"><b>لا توجد إعلانات حاليًا</b><p>تابعونا هنا لآخر الأخبار والمستجدات.</p></div>`;
     const tiles = SITE.sections.slice(0, 6).map((s) =>
       `<a class="tile" href="#${s.id}"><span class="t-ic">${ic(s.icon)}</span><b>${esc(s.title)}</b><span class="c">${s.items.length} بنود</span></a>`).join("");
@@ -128,11 +128,12 @@
     const links = (it.links || []).map((l) => `<a class="btn" href="${esc(l.url)}" ${l.url.startsWith("tel:") ? "" : 'target="_blank" rel="noopener"'}>${ic(l.url.startsWith("tel:") ? "phone" : "link")}${esc(l.label)}</a>`).join("");
     const files = (it.files || []).map((f) => `<a class="btn alt" href="${esc(f.url)}" target="_blank" rel="noopener">${ic("file")}${esc(f.label)}</a>`).join("");
     const imgs = (it.images || []).map((src) => `<img src="${esc(src)}" alt="${esc(it.title)}" loading="lazy">`).join("");
+    const vids = (it.videos || []).map((v) => `<video class="vid" src="${esc(v.src)}" ${v.poster ? `poster="${esc(v.poster)}"` : ""} controls playsinline preload="none"></video>`).join("");
     if (it.body === "vm") return `<div class="page-head"><a class="crumb" href="#${s.id}">${esc(s.title)}</a><h1>${esc(it.title)}</h1></div>
       <div class="vm"><div class="vm-card vision"><span class="vm-ic">${ic("star")}</span><small>الرؤية</small><p>${esc(SITE.vision)}</p></div>
       <div class="vm-card"><span class="vm-ic">${ic("rocket")}</span><small>الرسالة</small><p>${esc(SITE.mission)}</p></div></div>${credit}`;
     const body = hasContent(it)
-      ? `${it.desc ? `<p>${esc(it.desc)}</p>` : ""}<div class="btns">${links}${files}</div>${imgs ? `<div class="gallery">${imgs}</div>` : ""}`
+      ? `${it.desc ? `<p>${esc(it.desc)}</p>` : ""}${vids}${links || files ? `<div class="btns">${links}${files}</div>` : ""}${imgs ? `<div class="gallery">${imgs}</div>` : ""}`
       : `${it.desc ? `<p>${esc(it.desc)}</p>` : ""}<div class="empty"><span class="e-ic">${ic("clock")}</span><b>يُضاف المحتوى قريبًا</b><span>نعمل على تجهيز هذا البند.</span></div>`;
     return `<div class="page-head"><a class="crumb" href="#${s.id}">${esc(s.title)}</a><h1>${esc(it.title)}</h1></div>
       <div class="detail">${body}</div>${credit}`;
@@ -157,7 +158,7 @@
   }
 
   app.addEventListener("click", (e) => {
-    const img = e.target.closest(".gallery img");
+    const img = e.target.closest(".gallery img, img.zoom");
     if (!img) return;
     const lb = document.createElement("div");
     lb.className = "lightbox";

@@ -148,3 +148,15 @@ main.anim{animation:fade .25s ease}
 .vm-card small{display:block;font-weight:700;color:var(--gold);font-size:.8rem;letter-spacing:.3px}
 .vm-card p{margin:4px 0 0;line-height:1.9}
 .vision p{font-size:1.15rem;font-weight:700}
+
+/* الأخبار */
+.news{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none}
+.news::-webkit-scrollbar{display:none}
+.news-card{flex:0 0 78%;max-width:320px;scroll-snap-align:start;background:var(--card);border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);box-shadow:var(--shadow)}
+.news-card img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;cursor:zoom-in}
+.nc-body{padding:12px 14px 14px}
+.nc-body small{color:var(--gold);font-weight:700;font-size:.75rem}
+.nc-body b{display:block;color:var(--plum-800);line-height:1.5;margin:2px 0 4px}
+.nc-body p{margin:0;color:var(--muted);font-size:.85rem;line-height:1.7}
+.vid{width:100%;border-radius:14px;background:#000;margin-bottom:12px;max-height:70vh}
