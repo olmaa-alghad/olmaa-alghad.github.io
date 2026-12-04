@@ -78,7 +78,7 @@
         <div class="date"><span>${esc(greg)}</span><b>${esc(hijri)}</b></div>
       </section>
       <nav class="quick" aria-label="اختصارات">${quick}</nav>
-      ${standalone ? "" : `<a class="install-banner" href="#install"><span class="r-ic">${ic("install")}</span><span class="r-txt"><b>ثبّتي التطبيق على جوالك</b><span>افتحيه بضغطة من الشاشة الرئيسية</span></span><span class="chev">${ic("chev")}</span></a>`}
+      ${standalone ? "" : `<a class="install-banner" href="#install"><span class="r-ic">${ic("install")}</span><span class="r-txt"><b>ثبّت التطبيق على جهازك</b><span>للوصول إليه بلمسة واحدة من الشاشة الرئيسية</span></span><span class="chev">${ic("chev")}</span></a>`}
       <div class="h"><h2>كلمة قائدة المدرسة</h2></div>
       <div class="note"><b>أ. ${esc(SITE.principal)}</b><p>${SITE.principalWord ? esc(SITE.principalWord) : "تُضاف الكلمة قريبًا."}</p></div>
       <div class="h"><h2>آخر الأخبار والإعلانات</h2></div>
@@ -94,24 +94,24 @@
   function install() {
     const step = (n, t, d) => `<div class="step"><span class="num">${n}</span><div><b>${t}</b>${d ? `<p>${d}</p>` : ""}</div></div>`;
     const ios = `<div class="detail"><h3>${ic("share")} آيفون (Safari)</h3>
-      ${step(1, "افتحي الموقع من Safari", "olmaa-alghad.github.io")}
-      ${step(2, "اضغطي زر المشاركة", "المربع اللي فيه سهم لفوق، تحت الشاشة أو جنب الرابط.")}
-      ${step(3, "اختاري «إضافة إلى الشاشة الرئيسية»", "إذا ما لقيتيه انزلي في القائمة لتحت.")}
-      ${step(4, "اضغطي «إضافة»", "يطلع شعار علماء الغد على شاشة جوالك مثل أي تطبيق.")}</div>`;
+      ${step(1, "افتح الموقع عبر متصفح Safari", "olmaa-alghad.github.io")}
+      ${step(2, "اضغط زر المشاركة", "وهو المربع الذي يعلوه سهم، أسفل الشاشة أو بجوار الرابط.")}
+      ${step(3, "اختر «إضافة إلى الشاشة الرئيسية»", "وإن لم يظهر، مرّر القائمة إلى الأسفل.")}
+      ${step(4, "اضغط «إضافة»", "ستظهر أيقونة علماء الغد على شاشة جهازك كأي تطبيق.")}</div>`;
     const android = `<div class="detail"><h3>${ic("install")} أندرويد (Chrome)</h3>
-      ${step(1, "افتحي الموقع من Chrome", "olmaa-alghad.github.io")}
-      ${step(2, "اضغطي النقاط الثلاث ⋮", "فوق في زاوية الشاشة.")}
-      ${step(3, "اختاري «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق»", "")}
-      ${step(4, "اضغطي «تثبيت»", "تلقين الأيقونة على الشاشة الرئيسية.")}</div>`;
-    return `<div class="page-head"><span class="p-ic">${ic("install")}</span><h1>ثبّتي التطبيق</h1>
-      <p>خلّي موقع المدرسة على جوالك كأنه تطبيق، بدون تحميل من المتجر.</p></div>
-      ${standalone ? `<div class="note"><b>التطبيق مثبّت عندك ✓</b><p>أنتِ فاتحته الحين من الشاشة الرئيسية.</p></div>` : ""}
+      ${step(1, "افتح الموقع عبر متصفح Chrome", "olmaa-alghad.github.io")}
+      ${step(2, "اضغط على النقاط الثلاث ⋮", "في أعلى زاوية الشاشة.")}
+      ${step(3, "اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق»", "")}
+      ${step(4, "اضغط «تثبيت»", "ستجد الأيقونة على الشاشة الرئيسية.")}</div>`;
+    return `<div class="page-head"><span class="p-ic">${ic("install")}</span><h1>تثبيت التطبيق</h1>
+      <p>أضف موقع المدرسة إلى جهازك ليعمل كتطبيق، دون الحاجة إلى تنزيله من المتجر.</p></div>
+      ${standalone ? `<div class="note"><b>التطبيق مثبّت على جهازك ✓</b><p>أنت تستخدمه الآن من الشاشة الرئيسية.</p></div>` : ""}
       <div class="stack">${isAndroid ? android + ios : ios + android}</div>${credit}`;
   }
 
   function sections() {
     return `<div class="page-head"><h1>الأقسام</h1><p>كل ما يخص المدرسة في مكان واحد.</p></div>
-      <div class="list">${SITE.sections.map((s) => row(`#${s.id}`, s.icon, s.title, s.intro)).join("")}${row("#install", "install", "ثبّتي التطبيق", "طريقة إضافته على جوالك")}</div>${credit}`;
+      <div class="list">${SITE.sections.map((s) => row(`#${s.id}`, s.icon, s.title, s.intro)).join("")}${row("#install", "install", "تثبيت التطبيق", "طريقة إضافته إلى جهازك")}</div>${credit}`;
   }
 
   function section(s) {
@@ -136,7 +136,7 @@
     let html, title = SITE.name, tab = "home", depth = 0;
     if (s && idx !== undefined && s.items[+idx]) { html = item(s, s.items[+idx]); title = s.items[+idx].title; tab = s.id; depth = 2; }
     else if (s) { html = section(s); title = s.title; tab = s.id; depth = 1; }
-    else if (id === "install") { html = install(); title = "ثبّتي التطبيق"; tab = "home"; depth = 1; }
+    else if (id === "install") { html = install(); title = "تثبيت التطبيق"; tab = "home"; depth = 1; }
     else if (id === "sections") { html = sections(); title = "الأقسام"; tab = "sections"; depth = 1; }
     else { html = home(); }
     app.classList.remove("anim"); void app.offsetWidth; app.classList.add("anim");
