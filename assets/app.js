@@ -133,7 +133,7 @@
       <div class="vm"><div class="vm-card vision"><span class="vm-ic">${ic("star")}</span><small>الرؤية</small><p>${esc(SITE.vision)}</p></div>
       <div class="vm-card"><span class="vm-ic">${ic("rocket")}</span><small>الرسالة</small><p>${esc(SITE.mission)}</p></div></div>${credit}`;
     const body = hasContent(it)
-      ? `${it.desc ? `<p>${esc(it.desc)}</p>` : ""}${vids}${links || files ? `<div class="btns">${links}${files}</div>` : ""}${imgs ? `<div class="gallery${it.images.length === 1 ? " one" : ""}">${imgs}</div>` : ""}`
+      ? `${it.desc ? `<p>${esc(it.desc)}</p>` : ""}${links || files ? `<div class="btns">${links}${files}</div>` : ""}${imgs ? `<div class="gallery${it.images.length === 1 ? " one" : ""}">${imgs}</div>` : ""}${vids ? `<div class="vids${it.videos.length > 1 ? " multi" : ""}">${vids}</div>` : ""}`
       : `${it.desc ? `<p>${esc(it.desc)}</p>` : ""}<div class="empty"><span class="e-ic">${ic("clock")}</span><b>يُضاف المحتوى قريبًا</b><span>نعمل على تجهيز هذا البند.</span></div>`;
     return `<div class="page-head"><a class="crumb" href="#${s.id}">${esc(s.title)}</a><h1>${esc(it.title)}</h1></div>
       <div class="detail">${body}</div>${credit}`;
