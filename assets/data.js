@@ -66,6 +66,10 @@ const SITE = {
           videos: [{ src: "files/programs/ataa-bila-hudood.mp4", poster: "files/programs/ataa-bila-hudood.jpg" }] },
         { title: "المبادرات" },
         { title: "موهبة ونسمو" },
+        { title: "مشروع الفضاء",
+          desc: "أعمال الطالبات في مشروع الفضاء: لوحات رقمية، ومجسمات للمجموعة الشمسية، ومجلة «My First Space Journal»، ولوحة «من المملكة إلى الفضاء» احتفاءً برواد الفضاء السعوديين.",
+          images: ["files/space/planets-painting.jpg", "files/space/saudi-rocket.jpg", "files/space/space-journal.jpg", "files/space/kingdom-to-space-model.jpg", "files/space/lego-galaxy.jpg", "files/space/solar-system-board.jpg", "files/space/solar-system-model.jpg", "files/space/3d-planet.jpg"],
+          videos: [{ src: "files/space/drawing-timelapse.mp4", poster: "files/space/drawing-timelapse-poster.jpg" }, { src: "files/space/solar-system-model.mp4", poster: "files/space/solar-system-model-poster.jpg" }] },
         { title: "المشاريع" }
       ] },
     { id: "volunteer", title: "التطوع", icon: "hands",
