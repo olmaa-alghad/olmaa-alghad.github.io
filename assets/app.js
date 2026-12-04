@@ -120,7 +120,7 @@
   }
 
   function listWithGroups(s) {
-    const r = (it, i) => row(`#${s.id}/${i}`, s.icon, it.title, it.desc, hasContent(it) ? "" : "قريبًا");
+    const r = (it, i) => row(`#${s.id}/${i}`, s.icon, it.title, it.desc, hasContent(it) || it.desc ? "" : "قريبًا");
     if (!s.items.some((it) => it.group)) return `<div class="list">${s.items.map(r).join("")}</div>`;
     const groups = [];
     s.items.forEach((it, i) => {
@@ -146,7 +146,7 @@
       <div class="vm-card"><span class="vm-ic">${ic("rocket")}</span><small>الرسالة</small><p>${esc(SITE.mission)}</p></div></div>${credit}`;
     const body = hasContent(it)
       ? `${it.desc ? `<p>${esc(it.desc)}</p>` : ""}${links || files ? `<div class="btns">${links}${files}</div>` : ""}${imgs ? `<div class="gallery${it.images.length === 1 || it.wide ? " one" : ""}">${imgs}</div>` : ""}${vids ? `<div class="vids${it.videos.length > 1 ? " multi" : ""}">${vids}</div>` : ""}`
-      : `${it.desc ? `<p>${esc(it.desc)}</p>` : ""}<div class="empty"><span class="e-ic">${ic("clock")}</span><b>يُضاف المحتوى قريبًا</b><span>نعمل على تجهيز هذا البند.</span></div>`;
+      : it.desc ? `<p>${esc(it.desc)}</p>` : `<div class="empty"><span class="e-ic">${ic("clock")}</span><b>يُضاف المحتوى قريبًا</b><span>نعمل على تجهيز هذا البند.</span></div>`;
     return `<div class="page-head"><a class="crumb" href="#${s.id}">${esc(s.title)}</a><h1>${esc(it.title)}</h1></div>
       <div class="detail">${body}</div>${credit}`;
   }
