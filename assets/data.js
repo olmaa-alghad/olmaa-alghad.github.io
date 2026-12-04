@@ -80,9 +80,12 @@ const SITE = {
         { title: "المنجزات" },
         { title: "الطالبات المتميزات" },
         { title: "شهادات الشكر والتكريم" },
-        { title: "نتائج المشاركات والمسابقات",
+        { title: "أولمبياد موهبة الوطني – إبداع ٢٠٢٧م",
           desc: "أولمبياد موهبة الوطني – المسار البحثي (إبداع ٢٠٢٧م): تُوّجت المرحلة المتوسطة بقلادة إبداع، ونالت المرحلة الثانوية الوسام الذهبي.",
-          videos: [{ src: "files/achievements/mawhiba-olympiad-2027.mp4", poster: "files/achievements/mawhiba-olympiad-2027.jpg" }] }
+          videos: [{ src: "files/achievements/mawhiba-olympiad-2027.mp4", poster: "files/achievements/mawhiba-olympiad-2027.jpg" }] },
+        { title: "المركز الثاني في تحدي اللغة الإنجليزية",
+          desc: "حصلت ثانوية علماء الغد على المركز الثاني على مستوى مدارس منطقة تبوك في مسابقة تحدي اللغة الإنجليزية – معهد Wall Street English، بإشراف الأستاذة أمل الرشيدي.",
+          videos: [{ src: "files/achievements/english-challenge-tabuk.mp4", poster: "files/achievements/english-challenge-tabuk.jpg" }] }
       ] },
     { id: "voice", title: "صوتك مسموع", icon: "voice",
       intro: "رأيك يهمنا، وحقك محفوظ.",
