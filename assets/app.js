@@ -65,7 +65,7 @@
     const heroBg = SITE.heroImage
       ? ` style="background:linear-gradient(180deg,rgba(31,20,41,.35),rgba(31,20,41,.92)),url('${esc(SITE.heroImage)}') center/cover"` : "";
     const news = SITE.news.length
-      ? `<div class="news">${SITE.news.map((n) => `<article class="news-card">${n.image ? `<img class="zoom" src="${esc(n.image)}" alt="${esc(n.title)}" loading="lazy">` : ""}<div class="nc-body"><small>${esc(n.date)}</small><b>${esc(n.title)}</b><p>${esc(n.desc)}</p></div></article>`).join("")}</div>`
+      ? `<div class="news">${SITE.news.map((n) => `<article class="news-card"${n.to ? ` onclick="location.hash='#${esc(n.to)}'" style="cursor:pointer"` : ""}>${n.image ? `<img class="zoom" src="${esc(n.image)}" alt="${esc(n.title)}" loading="lazy">` : ""}<div class="nc-body"><small>${esc(n.date)}</small><b>${esc(n.title)}</b><p>${esc(n.desc)}</p></div></article>`).join("")}</div>`
       : `<div class="note"><b>لا توجد إعلانات حاليًا</b><p>تابعونا هنا لآخر الأخبار والمستجدات.</p></div>`;
     const tiles = SITE.sections.slice(0, 6).map((s) =>
       `<a class="tile" href="#${s.id}"><span class="t-ic">${ic(s.icon)}</span><b>${esc(s.title)}</b><span class="c">${s.items.length} بنود</span></a>`).join("");
