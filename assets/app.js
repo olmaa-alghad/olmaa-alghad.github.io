@@ -1,76 +1,127 @@
 (function () {
   const app = document.getElementById("app");
-  const drawer = document.getElementById("drawer");
-  const scrim = document.getElementById("scrim");
-  const menuBtn = document.getElementById("menuBtn");
-  const navList = document.getElementById("navList");
-  document.getElementById("credit").textContent = SITE.credit;
+  const tabbar = document.getElementById("tabbar");
+  const backBtn = document.getElementById("backBtn");
+  const appbar = document.getElementById("appbar");
 
+  const P = {
+    home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/>',
+    grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
+    calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8 14h2M14 14h2M8 17h2"/>',
+    star: '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+    rocket: '<path d="M14 4c3 0 6 3 6 6-1.5 3.5-5 6.5-8 8l-4-4c1.5-3 4.5-6.5 6-10z"/><circle cx="14.5" cy="9.5" r="1.6"/><path d="M8 14l-3.5.5L4 18l3.5-.5M10 16l-.5 3.5L6 20"/>',
+    hands: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M9 11.5h6M12 8.5v6"/>',
+    library: '<path d="M4 19.5V5a1.5 1.5 0 0 1 1.5-1.5H11v16H5.5A1.5 1.5 0 0 0 4 21"/><path d="M20 19.5V5a1.5 1.5 0 0 0-1.5-1.5H13v16h5.5A1.5 1.5 0 0 1 20 21"/>',
+    exam: '<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 3.5V5h6V3.5"/><path d="m9 12 2 2 4-4M9 17h6"/>',
+    trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20.5h7M10 17h4l.5 3.5h-5z"/>',
+    voice: '<path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-8l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 5z"/><path d="M8 10h8M8 13h5"/>',
+    people: '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2a4.5 4.5 0 0 1 5 4.3"/>',
+    school: '<path d="M3 9.5 12 5l9 4.5-9 4.5z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/><path d="M21 9.5V15"/>',
+    phone: '<path d="M6.5 3.5h3l1.5 4.5-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/>',
+    chev: '<path d="m14.5 6-6 6 6 6"/>',
+    back: '<path d="m9.5 6 6 6-6 6"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    file: '<path d="M7 3.5h7l4.5 4.5v12.5H7z"/><path d="M14 3.5V8h4.5M10 13h5M10 16.5h5"/>',
+    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    news: '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M7.5 9h9M7.5 12.5h9M7.5 16h5"/>'
+  };
+  const ic = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${P[k] || P.file}</svg>`;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const hasContent = (it) => (it.links && it.links.length) || (it.files && it.files.length) || (it.images && it.images.length);
+  const credit = `<div class="credit"><img src="assets/logo-mark.png" alt="">${esc(SITE.fullName)}<br>${esc(SITE.credit)}</div>`;
 
-  // القائمة
-  const navItems = [{ id: "home", title: "الرئيسية", icon: "🏠" }, ...SITE.sections];
-  navList.innerHTML = navItems.map((s) => `<li><a href="#${s.id}" data-id="${s.id}"><span>${s.icon}</span>${esc(s.title)}</a></li>`).join("");
+  // الشريط السفلي
+  const tabs = [
+    { id: "home", label: "الرئيسية", icon: "home" },
+    { id: "sections", label: "الأقسام", icon: "grid" },
+    { id: "calendar", label: "الجداول", icon: "calendar" },
+    { id: "resources", label: "مصادر التعلم", icon: "library" },
+    { id: "contact", label: "تواصل", icon: "phone" }
+  ];
+  tabbar.innerHTML = tabs.map((t) => `<a href="#${t.id}" data-id="${t.id}"><span class="tb-ic">${ic(t.icon)}</span>${t.label}</a>`).join("");
+  backBtn.innerHTML = ic("back");
+  backBtn.onclick = () => (history.length > 1 ? history.back() : (location.hash = "#home"));
 
-  function toggle(open) {
-    drawer.classList.toggle("open", open);
-    scrim.classList.toggle("show", open);
-    menuBtn.setAttribute("aria-expanded", open);
-  }
-  menuBtn.onclick = () => toggle(!drawer.classList.contains("open"));
-  scrim.onclick = () => toggle(false);
-  navList.onclick = (e) => { if (e.target.closest("a")) toggle(false); };
-
-  function cardHTML(c) {
-    const has = (c.desc && c.desc.trim()) || (c.links && c.links.length) || (c.images && c.images.length);
-    const links = (c.links || []).map((l) => `<a href="${esc(l.url)}" target="${l.url.startsWith("tel:") ? "_self" : "_blank"}" rel="noopener">${esc(l.label)}</a>`).join("");
-    const imgs = (c.images || []).map((src) => `<img src="${esc(src)}" alt="${esc(c.title)}" loading="lazy">`).join("");
-    return `<article class="card">
-      <h3>${esc(c.title)}</h3>
-      ${c.desc ? `<p>${esc(c.desc)}</p>` : ""}
-      ${links ? `<div class="links">${links}</div>` : ""}
-      ${imgs ? `<div class="gallery">${imgs}</div>` : ""}
-      ${!(c.links && c.links.length) && !(c.images && c.images.length) ? `<span class="soon">${has ? "المحتوى يُضاف قريبًا" : "يُضاف قريبًا"}</span>` : ""}
-    </article>`;
+  function dates() {
+    const d = new Date();
+    let hijri = "", greg = "";
+    try { hijri = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }).format(d); } catch (e) {}
+    try { greg = new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn", { weekday: "long", day: "numeric", month: "long" }).format(d); } catch (e) {}
+    return { hijri, greg };
   }
 
-  function renderHome() {
-    const quick = SITE.quick.map((q) => `<a href="#${q.to}"><span class="ic">${q.icon}</span>${esc(q.label)}</a>`).join("");
+  function row(href, icon, title, sub, badge) {
+    return `<a class="row" href="${href}"><span class="r-ic">${ic(icon)}</span>
+      <span class="r-txt"><b>${esc(title)}</b>${sub ? `<span>${esc(sub)}</span>` : ""}</span>
+      ${badge ? `<span class="badge">${badge}</span>` : ""}<span class="chev">${ic("chev")}</span></a>`;
+  }
+
+  function home() {
+    const { hijri, greg } = dates();
+    const quick = SITE.quick.map((q) => `<a href="#${q.to}"><span class="q-ic">${ic(q.icon)}</span>${esc(q.label)}</a>`).join("");
+    const heroBg = SITE.heroImage
+      ? ` style="background:linear-gradient(180deg,rgba(31,20,41,.35),rgba(31,20,41,.92)),url('${esc(SITE.heroImage)}') center/cover"` : "";
     const news = SITE.news.length
-      ? SITE.news.map((n) => `<div class="news-item"><time>${esc(n.date)}</time><b>${esc(n.title)}</b>${esc(n.desc)}</div>`).join("")
-      : `<p class="empty">لا توجد أخبار حاليًا.</p>`;
-    const tiles = SITE.sections.map((s) => `<a href="#${s.id}"><span>${s.icon}</span>${esc(s.title)}</a>`).join("");
-    app.innerHTML = `
-      <section class="hero">
-        <img src="assets/logo-full.png" alt="شعار علماء الغد">
-        <h1>متوسطة وثانوية علماء الغد</h1>
-        <p>مرحبًا بكم في الموقع الرسمي للمدرسة</p>
+      ? `<div class="list">${SITE.news.map((n) => `<div class="row"><span class="r-ic">${ic("news")}</span><span class="r-txt"><b>${esc(n.title)}</b><span>${esc(n.date)} · ${esc(n.desc)}</span></span></div>`).join("")}</div>`
+      : `<div class="note"><b>لا توجد إعلانات حاليًا</b><p>تابعونا هنا لآخر الأخبار والمستجدات.</p></div>`;
+    const tiles = SITE.sections.slice(0, 6).map((s) =>
+      `<a class="tile" href="#${s.id}"><span class="t-ic">${ic(s.icon)}</span><b>${esc(s.title)}</b><span class="c">${s.items.length} بنود</span></a>`).join("");
+    return `
+      <section class="hero"${heroBg}>
+        <div class="hero-top">
+          <span class="seal"><img src="assets/logo-mark.png" alt="شعار علماء الغد"></span>
+          <div><small>مرحبًا بكم في</small><h1>${esc(SITE.fullName)}</h1></div>
+        </div>
+        <div class="date"><span>${esc(greg)}</span><b>${esc(hijri)}</b></div>
       </section>
-      <nav class="quick" aria-label="روابط سريعة">${quick}</nav>
-      <section class="block"><h2>كلمة قائدة المدرسة</h2>
-        <p class="empty">تُضاف كلمة قائدة المدرسة أ. ${esc(SITE.principal)} قريبًا.</p></section>
-      <section class="block"><h2>آخر الأخبار والإعلانات</h2>${news}</section>
-      <section class="block"><h2>أقسام الموقع</h2><div class="tiles">${tiles}</div></section>`;
+      <nav class="quick" aria-label="اختصارات">${quick}</nav>
+      <div class="h"><h2>كلمة قائدة المدرسة</h2></div>
+      <div class="note"><b>أ. ${esc(SITE.principal)}</b><p>${SITE.principalWord ? esc(SITE.principalWord) : "تُضاف الكلمة قريبًا."}</p></div>
+      <div class="h"><h2>آخر الأخبار والإعلانات</h2></div>
+      ${news}
+      <div class="h"><h2>الأقسام</h2><a href="#sections">عرض الكل</a></div>
+      <div class="grid">${tiles}</div>
+      ${credit}`;
   }
 
-  function renderSection(s) {
-    app.innerHTML = `
-      <a class="back" href="#home">→ الرئيسية</a>
-      <div class="sec-head"><span class="ic">${s.icon}</span><h1>${esc(s.title)}</h1></div>
-      <p class="sec-intro">${esc(s.intro)}</p>
-      <div class="cards">${s.cards.map(cardHTML).join("")}</div>`;
+  function sections() {
+    return `<div class="page-head"><h1>الأقسام</h1><p>كل ما يخص المدرسة في مكان واحد.</p></div>
+      <div class="list">${SITE.sections.map((s) => row(`#${s.id}`, s.icon, s.title, s.intro)).join("")}</div>${credit}`;
+  }
+
+  function section(s) {
+    return `<div class="page-head"><span class="p-ic">${ic(s.icon)}</span><h1>${esc(s.title)}</h1><p>${esc(s.intro)}</p></div>
+      <div class="list">${s.items.map((it, i) => row(`#${s.id}/${i}`, s.icon, it.title, it.desc, hasContent(it) ? "" : "قريبًا")).join("")}</div>${credit}`;
+  }
+
+  function item(s, it) {
+    const links = (it.links || []).map((l) => `<a class="btn" href="${esc(l.url)}" ${l.url.startsWith("tel:") ? "" : 'target="_blank" rel="noopener"'}>${ic(l.url.startsWith("tel:") ? "phone" : "link")}${esc(l.label)}</a>`).join("");
+    const files = (it.files || []).map((f) => `<a class="btn alt" href="${esc(f.url)}" target="_blank" rel="noopener">${ic("file")}${esc(f.label)}</a>`).join("");
+    const imgs = (it.images || []).map((src) => `<img src="${esc(src)}" alt="${esc(it.title)}" loading="lazy">`).join("");
+    const body = hasContent(it)
+      ? `${it.desc ? `<p>${esc(it.desc)}</p>` : ""}<div class="btns">${links}${files}</div>${imgs ? `<div class="gallery">${imgs}</div>` : ""}`
+      : `${it.desc ? `<p>${esc(it.desc)}</p>` : ""}<div class="empty"><span class="e-ic">${ic("clock")}</span><b>يُضاف المحتوى قريبًا</b><span>نعمل على تجهيز هذا البند.</span></div>`;
+    return `<div class="page-head"><a class="crumb" href="#${s.id}">${esc(s.title)}</a><h1>${esc(it.title)}</h1></div>
+      <div class="detail">${body}</div>${credit}`;
   }
 
   function route() {
-    const id = (location.hash || "#home").slice(1);
+    const [id, idx] = (location.hash.slice(1) || "home").split("/");
     const s = SITE.sections.find((x) => x.id === id);
-    s ? renderSection(s) : renderHome();
-    document.title = (s ? s.title + " | " : "") + SITE.name;
-    navList.querySelectorAll("a").forEach((a) => a.classList.toggle("active", a.dataset.id === (s ? s.id : "home")));
+    let html, title = SITE.name, tab = "home", depth = 0;
+    if (s && idx !== undefined && s.items[+idx]) { html = item(s, s.items[+idx]); title = s.items[+idx].title; tab = s.id; depth = 2; }
+    else if (s) { html = section(s); title = s.title; tab = s.id; depth = 1; }
+    else if (id === "sections") { html = sections(); title = "الأقسام"; tab = "sections"; depth = 1; }
+    else { html = home(); }
+    app.classList.remove("anim"); void app.offsetWidth; app.classList.add("anim");
+    app.innerHTML = html;
+    document.title = depth ? `${title} | ${SITE.name}` : SITE.name;
+    backBtn.hidden = depth === 0;
+    const onTab = tabs.some((t) => t.id === tab) ? tab : "sections";
+    tabbar.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a.dataset.id === onTab));
     window.scrollTo(0, 0);
   }
 
-  // تكبير الصور
   app.addEventListener("click", (e) => {
     const img = e.target.closest(".gallery img");
     if (!img) return;
@@ -80,7 +131,7 @@
     lb.onclick = () => lb.remove();
     document.body.appendChild(lb);
   });
-
+  window.addEventListener("scroll", () => appbar.classList.toggle("scrolled", scrollY > 4), { passive: true });
   window.addEventListener("hashchange", route);
   route();
 })();
