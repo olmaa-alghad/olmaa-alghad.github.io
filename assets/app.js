@@ -29,7 +29,7 @@
   };
   const ic = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${P[k] || P.file}</svg>`;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const hasContent = (it) => (it.links && it.links.length) || (it.files && it.files.length) || (it.images && it.images.length);
+  const hasContent = (it) => it.body || (it.links && it.links.length) || (it.files && it.files.length) || (it.images && it.images.length);
   const credit = `<div class="credit"><img src="assets/logo-mark.png" alt="">${esc(SITE.fullName)}</div>`;
   const creditFull = `<div class="credit"><img src="assets/logo-mark.png" alt="">${esc(SITE.fullName)}<br>${esc(SITE.credit)}</div>`;
 
@@ -81,6 +81,11 @@
       ${standalone ? "" : `<a class="install-banner" href="#install"><span class="r-ic">${ic("install")}</span><span class="r-txt"><b>ثبّت التطبيق على جهازك</b><span>للوصول إليه بلمسة واحدة من الشاشة الرئيسية</span></span><span class="chev">${ic("chev")}</span></a>`}
       <div class="h"><h2>كلمة قائدة المدرسة</h2></div>
       <div class="note"><b>أ. ${esc(SITE.principal)}</b><p>${SITE.principalWord ? esc(SITE.principalWord) : "تُضاف الكلمة قريبًا."}</p></div>
+      <div class="h"><h2>الرؤية والرسالة</h2></div>
+      <div class="vm">
+        <div class="vm-card vision"><span class="vm-ic">${ic("star")}</span><small>الرؤية</small><p>${esc(SITE.vision)}</p></div>
+        <div class="vm-card"><span class="vm-ic">${ic("rocket")}</span><small>الرسالة</small><p>${esc(SITE.mission)}</p></div>
+      </div>
       <div class="h"><h2>آخر الأخبار والإعلانات</h2></div>
       ${news}
       <div class="h"><h2>الأقسام</h2><a href="#sections">عرض الكل</a></div>
@@ -123,6 +128,9 @@
     const links = (it.links || []).map((l) => `<a class="btn" href="${esc(l.url)}" ${l.url.startsWith("tel:") ? "" : 'target="_blank" rel="noopener"'}>${ic(l.url.startsWith("tel:") ? "phone" : "link")}${esc(l.label)}</a>`).join("");
     const files = (it.files || []).map((f) => `<a class="btn alt" href="${esc(f.url)}" target="_blank" rel="noopener">${ic("file")}${esc(f.label)}</a>`).join("");
     const imgs = (it.images || []).map((src) => `<img src="${esc(src)}" alt="${esc(it.title)}" loading="lazy">`).join("");
+    if (it.body === "vm") return `<div class="page-head"><a class="crumb" href="#${s.id}">${esc(s.title)}</a><h1>${esc(it.title)}</h1></div>
+      <div class="vm"><div class="vm-card vision"><span class="vm-ic">${ic("star")}</span><small>الرؤية</small><p>${esc(SITE.vision)}</p></div>
+      <div class="vm-card"><span class="vm-ic">${ic("rocket")}</span><small>الرسالة</small><p>${esc(SITE.mission)}</p></div></div>${credit}`;
     const body = hasContent(it)
       ? `${it.desc ? `<p>${esc(it.desc)}</p>` : ""}<div class="btns">${links}${files}</div>${imgs ? `<div class="gallery">${imgs}</div>` : ""}`
       : `${it.desc ? `<p>${esc(it.desc)}</p>` : ""}<div class="empty"><span class="e-ic">${ic("clock")}</span><b>يُضاف المحتوى قريبًا</b><span>نعمل على تجهيز هذا البند.</span></div>`;
