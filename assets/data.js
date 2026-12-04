@@ -61,6 +61,9 @@ const SITE = {
         { title: "مبادرة «رَواء»",
           desc: "«حبك يبدأ العطاء ولا ينتهي الأثر» — مبادرة لتوزيع المياه مجانًا على منسوبات المدرسة والطالبات، بالعافية مقدمًا.",
           videos: [{ src: "files/programs/rawaa-initiative.mp4", poster: "files/programs/rawaa-initiative.jpg" }] },
+        { title: "مبادرة «عطاء بلا حدود»",
+          desc: "مبادرة لتهيئة مصلى المدرسة وتجهيزه بالمصاحف والكتب والمستلزمات، ليكون مكانًا يبعث على الخشوع والسكينة.",
+          videos: [{ src: "files/programs/ataa-bila-hudood.mp4", poster: "files/programs/ataa-bila-hudood.jpg" }] },
         { title: "المبادرات" },
         { title: "موهبة ونسمو" },
         { title: "المشاريع" }
