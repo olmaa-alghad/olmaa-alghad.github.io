@@ -4,6 +4,7 @@
   const backBtn = document.getElementById("backBtn");
   const appbar = document.getElementById("appbar");
 
+  const valuesCard = () => (SITE.values && SITE.values.length) ? `<div class="vm-card"><span class="vm-ic">${ic("trophy")}</span><small>القيم</small><ul class="vals">${SITE.values.map(v=>`<li><b>${esc(v.name)}</b><span>${esc(v.text)}</span></li>`).join("")}</ul></div>` : "";
   const P = {
     home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/>',
     grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
@@ -85,7 +86,7 @@
       <div class="h"><h2>الرؤية والرسالة</h2></div>
       <div class="vm">
         <div class="vm-card vision"><span class="vm-ic">${ic("star")}</span><small>الرؤية</small><p>${esc(SITE.vision)}</p></div>
-        <div class="vm-card"><span class="vm-ic">${ic("rocket")}</span><small>الرسالة</small><p>${esc(SITE.mission)}</p></div>
+        <div class="vm-card"><span class="vm-ic">${ic("rocket")}</span><small>الرسالة</small><p>${esc(SITE.mission)}</p></div>${valuesCard()}
       </div>
       <div class="h"><h2>آخر الأخبار والإعلانات</h2></div>
       ${news}
@@ -144,7 +145,7 @@
     const vids = (it.videos || []).map((v) => `<video class="vid" src="${esc(v.src)}" ${v.poster ? `poster="${esc(v.poster)}"` : ""} controls playsinline preload="none"></video>`).join("");
     if (it.body === "vm") return `<div class="page-head"><a class="crumb" href="#${s.id}">${esc(s.title)}</a><h1>${esc(it.title)}</h1></div>
       <div class="vm"><div class="vm-card vision"><span class="vm-ic">${ic("star")}</span><small>الرؤية</small><p>${esc(SITE.vision)}</p></div>
-      <div class="vm-card"><span class="vm-ic">${ic("rocket")}</span><small>الرسالة</small><p>${esc(SITE.mission)}</p></div></div>${credit}`;
+      <div class="vm-card"><span class="vm-ic">${ic("rocket")}</span><small>الرسالة</small><p>${esc(SITE.mission)}</p></div>${valuesCard()}</div>${credit}`;
     const body = hasContent(it)
       ? `${it.desc ? `<p>${esc(it.desc)}</p>` : ""}${links || files ? `<div class="btns">${links}${files}</div>` : ""}${imgs ? `<div class="gallery${it.images.length === 1 || it.wide ? " one" : ""}">${imgs}</div>` : ""}${vids ? `<div class="vids${it.videos.length > 1 ? " multi" : ""}">${vids}</div>` : ""}`
       : it.desc ? `<p>${esc(it.desc)}</p>` : `<div class="empty"><span class="e-ic">${ic("clock")}</span><b>يُضاف المحتوى قريبًا</b><span>نعمل على تجهيز هذا البند.</span></div>`;
