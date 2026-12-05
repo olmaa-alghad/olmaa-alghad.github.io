@@ -157,7 +157,8 @@
     const [id, idx] = (location.hash.slice(1) || "home").split("/");
     const s = SITE.sections.find((x) => x.id === id);
     let html, title = SITE.name, tab = "home", depth = 0;
-    if (s && idx !== undefined && s.items[+idx]) { html = item(s, s.items[+idx]); title = s.items[+idx].title; tab = s.id; depth = 2; }
+    const it = s && idx !== undefined ? (/^\d+$/.test(idx) ? s.items[+idx] : s.items.find((x) => x.key === decodeURIComponent(idx))) : null;
+    if (it) { html = item(s, it); title = it.title; tab = s.id; depth = 2; }
     else if (s) { html = section(s); title = s.title; tab = s.id; depth = 1; }
     else if (id === "install") { html = install(); title = "تثبيت التطبيق"; tab = "home"; depth = 1; }
     else if (id === "sections") { html = sections(); title = "الأقسام"; tab = "sections"; depth = 1; }
