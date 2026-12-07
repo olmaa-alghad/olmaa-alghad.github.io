@@ -259,6 +259,10 @@ const SITE = {
         { group: "المشاريع", title: "مشاريع التخرج – الصف الثالث الثانوي",
           desc: "مناقشة مشاريع التخرج لطالبات الصف الثالث الثانوي (مسار عام)، بإشراف الأستاذة أمل الرشيدي:\n• نظام بناء ذكي ذاتي التكيّف والإصلاح باستخدام المواد النانوية والروبوتات متعددة الوظائف\n• الكاميرا الذكية في الطرق النائية\n• ابتكار سمكة إلكترونية ذكية لتحديد تجمعات الأسماك وتحسين كفاءة الصيد وتقليل أثره البيئي\n• تصميم مرآة تفاعلية لتحليل الجسم وتطوير المستخدم في مجالات التقنية والموضة\n• دور التقنية الحديثة في تتبع الحجاج وتنظيم توزيعهم وتحسين سلامتهم الصحية في موسم الحج",
           videos: [{ src: "files/programs/grad-smart-building.mp4", poster: "files/programs/grad-smart-building.jpg" }, { src: "files/programs/grad-smart-camera.mp4", poster: "files/programs/grad-smart-camera.jpg" }, { src: "files/programs/grad-smart-fish.mp4", poster: "files/programs/grad-smart-fish.jpg" }, { src: "files/programs/grad-interactive-mirror.mp4", poster: "files/programs/grad-interactive-mirror.jpg" }, { src: "files/programs/grad-hajj-tech.mp4", poster: "files/programs/grad-hajj-tech.jpg" }] },
+        { group: "المشاريع", title: "مشاريع اللغة العربية: اليوم العالمي للغة العربية",
+          desc: "مشاريع طالبات المرحلة الثانوية احتفاءً باليوم العالمي للغة العربية (١٨ ديسمبر):\n• لوحة «أشهر علماء اللغة العربية»: تعريف بسيبويه، والأصمعي، والجاحظ، والزمخشري، وابن مالك، والكسائي، وأشهر مؤلفاتهم وإسهاماتهم. عمل طالبات الصف الأول الثانوي ٣، بإشراف معلمة المادة أ. فوزية المسعودي\n• مجسّم «مشروع اللغة العربية.. لغتي هويتي»: يعرّف بمكانة العربية، ولماذا تُسمّى عروس اللغات، وفروعها من نحو وإملاء وتعبير وبلاغة. عمل الطالبات: ملك محمد، ولينا عماد، وسجى السيد، ومنة محمد",
+          wide: true,
+          images: ["files/programs/arabic-scholars-board.jpg", "files/programs/arabic-language-project.jpg"] },
         { group: "المشاريع", title: "مشروع قسم اللغة الإنجليزية: The Culture and Society in Ancient Times",
           desc: "مشروع لقسم اللغة الإنجليزية عن الثقافة والمجتمع في العصور القديمة، بإشراف معلمات اللغة الإنجليزية.",
           videos: [{ src: "files/programs/english-ancient-times.mp4", poster: "files/programs/english-ancient-times.jpg" }] }
