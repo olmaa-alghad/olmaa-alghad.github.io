@@ -176,3 +176,10 @@ main.anim{animation:fade .25s ease}
 .vals li{display:flex;gap:10px;align-items:baseline;line-height:1.8;padding-top:10px;border-top:1px solid var(--line)}
 .vals li:first-child{border-top:0;padding-top:0}
 .vals b{flex:none;min-width:5.2em;color:var(--plum-700)}
+
+.honor{background:var(--ivory);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:14px 0}
+.honor h3{display:flex;gap:8px;align-items:center;margin:0 0 6px;font-size:1.05rem;font-weight:700;color:var(--plum-800)}
+.honor .h-note{margin:0 0 6px;color:var(--muted,#6E6478);font-size:.92rem}
+.honor h4{margin:12px 0 6px;font-size:.98rem;font-weight:700;color:var(--plum-800);padding-inline-start:10px;border-inline-start:3px solid var(--gold)}
+.honor ol{margin:0;padding-inline-start:26px;line-height:2;list-style-type:arabic-indic}
+.honor ol li::marker{color:var(--gold);font-weight:700}

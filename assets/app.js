@@ -144,11 +144,12 @@
     const files = (it.files || []).map((f) => `<a class="btn alt" href="${esc(f.url)}" target="_blank" rel="noopener">${ic("file")}${esc(f.label)}</a>`).join("");
     const imgs = (it.images || []).map((src) => `<img src="${esc(src)}" alt="${esc(it.title)}" loading="lazy">`).join("");
     const vids = (it.videos || []).map((v) => `<video class="vid" src="${esc(v.src)}" ${v.poster ? `poster="${esc(v.poster)}"` : ""} controls playsinline preload="none"></video>`).join("");
+    const honors = (it.honors || []).map((h) => `<section class="honor"><h3>${h.icon ? `<span>${h.icon}</span>` : ""}${esc(h.title)}</h3>${h.note ? `<p class="h-note">${esc(h.note)}</p>` : ""}${(h.groups || []).map((g) => `<h4>${esc(g.stage)}</h4><ol>${g.names.map((n) => `<li>${esc(n)}</li>`).join("")}</ol>`).join("")}</section>`).join("");
     if (it.body === "vm") return `<div class="page-head"><a class="crumb" href="#${s.id}">${esc(s.title)}</a><h1>${esc(it.title)}</h1></div>
       <div class="vm"><div class="vm-card vision"><span class="vm-ic">${ic("star")}</span><small>الرؤية</small><p>${esc(SITE.vision)}</p></div>
       <div class="vm-card"><span class="vm-ic">${ic("rocket")}</span><small>الرسالة</small><p>${esc(SITE.mission)}</p></div>${valuesCard()}</div>${credit}`;
     const body = hasContent(it)
-      ? `${it.desc ? `<p>${esc(it.desc)}</p>` : ""}${links || files ? `<div class="btns">${links}${files}</div>` : ""}${imgs ? `<div class="gallery${it.images.length === 1 || it.wide ? " one" : ""}">${imgs}</div>` : ""}${vids ? `<div class="vids${it.videos.length > 1 ? " multi" : ""}">${vids}</div>` : ""}`
+      ? `${it.desc ? `<p>${esc(it.desc)}</p>` : ""}${honors}${links || files ? `<div class="btns">${links}${files}</div>` : ""}${imgs ? `<div class="gallery${it.images.length === 1 || it.wide ? " one" : ""}">${imgs}</div>` : ""}${vids ? `<div class="vids${it.videos.length > 1 ? " multi" : ""}">${vids}</div>` : ""}`
       : it.desc ? `<p>${esc(it.desc)}</p>` : `<div class="empty"><span class="e-ic">${ic("clock")}</span><b>يُضاف المحتوى قريبًا</b><span>نعمل على تجهيز هذا البند.</span></div>`;
     return `<div class="page-head"><a class="crumb" href="#${s.id}">${esc(s.title)}</a><h1>${esc(it.title)}</h1></div>
       <div class="detail">${body}</div>${credit}`;
