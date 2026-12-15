@@ -257,7 +257,7 @@ const SITE = {
           desc: "«حبك يبدأ العطاء ولا ينتهي الأثر» — مبادرة لتوزيع المياه مجانًا على منسوبات المدرسة والطالبات، بالعافية مقدمًا.",
           videos: [{ src: "files/programs/rawaa-initiative.mp4", poster: "files/programs/rawaa-initiative.jpg" }] },
         { group: "المبادرات", title: "مبادرة «عطاء بلا حدود»",
-          desc: "مبادرة لتهيئة مصلى المدرسة وتجهيزه بالمصاحف والكتب وسجادات الصلاة وبطاقات أذكار الصباح والمساء واللوحات الخطية، ليكون مكانًا يبعث على الخشوع والسكينة، بمتابعة مسؤولة التوعية الإسلامية أ. فاطمة الشريف.",
+          desc: "مبادرة لتهيئة مصلى المدرسة وتجهيزه بالمصاحف والكتب وسجادات الصلاة وبطاقات أذكار الصباح والمساء واللوحات الخطية، ليكون مكانًا يبعث على الخشوع والسكينة.",
           images: ["files/programs/prayer-room-1.jpg", "files/programs/prayer-room-2.jpg", "files/programs/prayer-room-3.jpg", "files/programs/prayer-room-4.jpg", "files/programs/prayer-room-5.jpg", "files/programs/prayer-room-6.jpg"],
           videos: [{ src: "files/programs/ataa-bila-hudood.mp4", poster: "files/programs/ataa-bila-hudood.jpg" }, { src: "files/programs/prayer-room-prep-1.mp4", poster: "files/programs/prayer-room-prep-1.jpg" }, { src: "files/programs/prayer-room-prep-2.mp4", poster: "files/programs/prayer-room-prep-2.jpg" }, { src: "files/programs/prayer-room-adhkar.mp4", poster: "files/programs/prayer-room-adhkar.jpg" }] },
         { group: "المبادرات", title: "ركن القراءة الحرة",
