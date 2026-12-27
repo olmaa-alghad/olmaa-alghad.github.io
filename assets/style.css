@@ -48,9 +48,9 @@ main.anim{animation:fade .25s ease}
 .h a{font-size:.85rem;color:var(--plum-500);font-weight:600}
 
 /* اختصارات */
-.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
-.quick a{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:.76rem;font-weight:600;color:var(--plum-800);line-height:1.35}
-.q-ic{width:58px;height:58px;border-radius:18px;background:var(--card);display:grid;place-items:center;color:var(--plum-700);
+.quick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:20px}
+.quick a{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:.7rem;font-weight:600;color:var(--plum-800);line-height:1.35}
+.q-ic{width:54px;height:54px;border-radius:18px;background:var(--card);display:grid;place-items:center;color:var(--plum-700);
   box-shadow:var(--shadow);border:1px solid var(--line)}
 .quick a:first-child .q-ic{background:var(--plum-800);color:var(--gold-soft);border-color:var(--plum-800)}
 .q-ic svg{width:26px;height:26px}

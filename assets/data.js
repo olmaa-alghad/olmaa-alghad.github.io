@@ -23,6 +23,7 @@ const SITE = {
 
   quick: [
     { label: "الاختبارات المحاكية", icon: "exam", to: "resources/0" },
+    { label: "بودكاست حكاية رقم", icon: "mic", to: "resources/hakayt-raqam" },
     { label: "المكتبة الرقمية", icon: "library", to: "resources/digital-library" },
     { label: "جداول الاختبارات", icon: "calendar", to: "calendar" },
     { label: "صوتك مسموع", icon: "voice", to: "voice/0" }
