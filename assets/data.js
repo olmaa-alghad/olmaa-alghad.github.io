@@ -483,7 +483,7 @@ const SITE = {
                   { label: "اختبار نافس المحاكي – ثالث متوسط", url: "https://vocal-granita-9e06e9.netlify.app/" }],
           videos: [{ src: "files/resources/tahsili-mock-exam.mp4", poster: "files/resources/tahsili-mock-exam.jpg" }] },
         { key: "hakayt-raqam", title: "بودكاست «حكاية رقم» 🎙️",
-          desc: "وراء كل رقم حكاية تستحق أن تُروى.. ووراء كل حكاية عالم من الاكتشاف.\nبودكاست يقدّم الأرقام والمعادلات في صورة قصص واكتشافات علمية ممتعة. امسحي الرمز أو اضغطي على الصورة واستمعي الآن 🎧",
+          desc: "وراء كل رقم حكاية تستحق أن تُروى.. ووراء كل حكاية عالم من الاكتشاف.\nبودكاست يقدّم الأرقام والمعادلات في صورة قصص واكتشافات علمية ممتعة. امسحي الرمز أو اضغطي على الصورة واستمعي الآن 🎧\nإعداد الطالبة: سناء قرموش",
           images: ["files/resources/hakayt-raqam.jpg"], imageLink: "https://hakayt-raqam.vercel.app/",
           links: [{ label: "استمعي الآن", url: "https://hakayt-raqam.vercel.app/" }] },
         { key: "digital-library", title: "المكتبة الرقمية",
