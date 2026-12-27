@@ -142,7 +142,7 @@
   function item(s, it) {
     const links = (it.links || []).map((l) => `<a class="btn" href="${esc(l.url)}" ${l.url.startsWith("tel:") || l.url.startsWith("mailto:") || l.url.startsWith("#") ? "" : 'target="_blank" rel="noopener"'}>${ic(l.url.startsWith("tel:") ? "phone" : l.url.startsWith("#") ? "chev" : "link")}${esc(l.label)}</a>`).join("");
     const files = (it.files || []).map((f) => `<a class="btn alt" href="${esc(f.url)}" target="_blank" rel="noopener">${ic("file")}${esc(f.label)}</a>`).join("");
-    const imgs = (it.images || []).map((src) => `<img src="${esc(src)}" alt="${esc(it.title)}" loading="lazy">`).join("");
+    const imgs = (it.images || []).map((src) => it.imageLink ? `<a class="imglink" href="${esc(it.imageLink)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(it.title)}" loading="lazy"></a>` : `<img src="${esc(src)}" alt="${esc(it.title)}" loading="lazy">`).join("");
     const vids = (it.videos || []).map((v) => `<video class="vid" src="${esc(v.src)}" ${v.poster ? `poster="${esc(v.poster)}"` : ""} controls playsinline preload="none"></video>`).join("");
     const honors = (it.honors || []).map((h) => `<section class="honor"><h3>${h.icon ? `<span>${h.icon}</span>` : ""}${esc(h.title)}</h3>${h.note ? `<p class="h-note">${esc(h.note)}</p>` : ""}${(h.groups || []).map((g) => `<h4>${esc(g.stage)}</h4><ol>${g.names.map((n) => `<li>${esc(n)}</li>`).join("")}</ol>`).join("")}</section>`).join("");
     if (it.body === "vm") return `<div class="page-head"><a class="crumb" href="#${s.id}">${esc(s.title)}</a><h1>${esc(it.title)}</h1></div>
@@ -175,6 +175,7 @@
   }
 
   app.addEventListener("click", (e) => {
+    if (e.target.closest(".imglink")) return;
     const img = e.target.closest(".gallery img, img.zoom");
     if (!img) return;
     const lb = document.createElement("div");

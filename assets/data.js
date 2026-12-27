@@ -23,13 +23,14 @@ const SITE = {
 
   quick: [
     { label: "الاختبارات المحاكية", icon: "exam", to: "resources/0" },
-    { label: "المكتبة الرقمية", icon: "library", to: "resources/1" },
+    { label: "المكتبة الرقمية", icon: "library", to: "resources/digital-library" },
     { label: "جداول الاختبارات", icon: "calendar", to: "calendar" },
     { label: "صوتك مسموع", icon: "voice", to: "voice/0" }
   ],
 
   news: [
     // { date: "...", title: "...", desc: "...", image: "files/news/..." }
+    { date: "جديد", title: "بودكاست «حكاية رقم» 🎙️", desc: "وراء كل رقم حكاية تستحق أن تُروى.. استمعي الآن.", image: "files/resources/hakayt-raqam.jpg", to: "resources/hakayt-raqam" },
     { date: "جديد", title: "مبادرة «الريزن»", desc: "إبداع يلامس الشغف.. ورشة عملية صنعت فيها الطالبات قطعًا فنية من الريزن.", image: "files/training/resin-workshop.jpg", to: "training/resin-workshop" },
     { date: "جديد", title: "مبروك الفوز لفريق كرة القدم 🏆", desc: "فوز فريقنا في دوري المدارس على المتوسطة الثلاثين بتبوك بنتيجة ٥ – ٠.. دامت انتصاراتكن!", image: "files/achievements/football-win.jpg", to: "achievements/football-league" },
     { date: "٦/٧/١٤٤٨هـ", title: "معرض «فنون الغد»", desc: "هنا يبدأ الإبداع.. لوحات ومجسمات وأعمال فنية متنوعة من إبداع طالباتنا. شاهدي جولة المعرض.", image: "files/activities/funoon-alghad.jpg", to: "activities/funoon-alghad" },
@@ -481,7 +482,11 @@ const SITE = {
                   { label: "الاختبار التحصيلي المحاكي", url: "https://graceful-liger-8236e1.netlify.app" },
                   { label: "اختبار نافس المحاكي – ثالث متوسط", url: "https://vocal-granita-9e06e9.netlify.app/" }],
           videos: [{ src: "files/resources/tahsili-mock-exam.mp4", poster: "files/resources/tahsili-mock-exam.jpg" }] },
-        { title: "المكتبة الرقمية",
+        { key: "hakayt-raqam", title: "بودكاست «حكاية رقم» 🎙️",
+          desc: "وراء كل رقم حكاية تستحق أن تُروى.. ووراء كل حكاية عالم من الاكتشاف.\nبودكاست يقدّم الأرقام والمعادلات في صورة قصص واكتشافات علمية ممتعة. امسحي الرمز أو اضغطي على الصورة واستمعي الآن 🎧",
+          images: ["files/resources/hakayt-raqam.jpg"], imageLink: "https://hakayt-raqam.vercel.app/",
+          links: [{ label: "استمعي الآن", url: "https://hakayt-raqam.vercel.app/" }] },
+        { key: "digital-library", title: "المكتبة الرقمية",
           desc: "اقرئي، تعلّمي، وارتقي. نافذتك إلى قراءة مفيدة: كتب تربوية وتعليمية ودينية، وقصص الأنبياء والصحابة، وقصص مرئية وناطقة؛ لتعزيز المعرفة والقيم وحب القراءة.",
           links: [{ label: "ادخلي المكتبة الرقمية", url: "https://future-scholars-digital-library.p64pxcsyfn.chatgpt.site/library.pdf" }],
           images: ["files/resources/digital-library.jpg"] },
