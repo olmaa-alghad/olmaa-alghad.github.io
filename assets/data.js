@@ -31,6 +31,7 @@ const SITE = {
 
   news: [
     // { date: "...", title: "...", desc: "...", image: "files/news/..." }
+    { date: "جديد", title: "مبادرة «أساسك قوي»", desc: "حيث نبني الأساس.. لنصنع التميز: مبادرة لتقوية المهارات الأساسية في الرياضيات.", image: "files/programs/asasek-qawi.jpg", to: "programs/asasek-qawi" },
     { date: "جديد", title: "مراجعة ذكية – كيمياء ٣", desc: "مفاتيح لكل أنواع الأسئلة، مع اختبار محاكٍ إلكتروني من ٣٥ سؤالًا.", image: "files/resources/smart-review-chem3-p2.jpg", to: "resources/smart-review-chem3" },
     { date: "جديد", title: "«بصحبة أمي أتعلم»: من سرق الإلكترون؟", desc: "أمهات طالباتنا يشاركن بناتهن حل قضية كيميائية عن الأكسدة والاختزال.", image: "files/activities/with-mom-chemistry.jpg", to: "activities/with-mom-chemistry" },
     { date: "جديد", title: "معرض «كيمياء الفيتامينات»", desc: "جزيئات صغيرة.. تأثير كبير: أركان علمية من إنتاج طالبات الثانوي.", image: "files/programs/vitamins-chemistry.jpg", to: "programs/vitamins-chemistry" },
@@ -270,6 +271,9 @@ const SITE = {
     { id: "programs", title: "البرامج والمشاريع", icon: "rocket",
       intro: "مبادرات المدرسة وبرامجها ومشاريع الطالبات.",
       items: [
+        { group: "المبادرات", key: "asasek-qawi", title: "مبادرة «أساسك قوي» ➗",
+          desc: "حيث نبني الأساس.. لنصنع التميز.\nمبادرة في مادة الرياضيات لتقوية المهارات الأساسية لدى الطالبات: العمليات الحسابية الأربع (الجمع والطرح والضرب والقسمة)، والكسور والأعداد العشرية، عبر حصص تدريبية وأوراق عمل وتمارين على السبورة التفاعلية وركن مخصص للمبادرة، واختُتمت بتكريم الطالبات بشهادات شكر وتقدير على تطوّر مستواهن.\nإعداد المعلمات: أ. رحاب الهمداني، وأ. ميساء القاضي، وأ. روان البلوي",
+          videos: [{ src: "files/programs/asasek-qawi.mp4", poster: "files/programs/asasek-qawi.jpg" }] },
         { group: "المبادرات", key: "elderly-visit", title: "مبادرة زيارة كبار السن في مستشفى الملك خالد",
           desc: "تفعيل مبادرة زيارة كبار السن في المستشفى بالشراكة المجتمعية مع هيئة حقوق الإنسان، بمشاركة الطالبات المتطوعات.\nإشراف: أ. رحاب الهمداني، وأ. روابي العطوي",
           videos: [{ src: "files/volunteer/elderly-hospital-visit.mp4", poster: "files/volunteer/elderly-hospital-visit.jpg" }] },
